@@ -15,6 +15,10 @@ import { getUpcoming } from '../data/actualites';
 
 const HOME_UPCOMING_COUNT = 3;
 const upcomingNews = getUpcoming().slice(0, HOME_UPCOMING_COUNT);
+// Fewer cards get more room: a single event is shown as a wide card with its poster,
+// two events share the row with their posters, three are compact cards without images.
+const cardLayout = upcomingNews.length === 1 ? 'row' : 'grid';
+const showCardImages = upcomingNews.length < HOME_UPCOMING_COUNT;
 
 const slides = [
   { src: pontcirq1, alt: "L'église Saint-Pierre-ès-Liens et son clocher, entourés d'une tour au toit pointu et de maisons en pierre, derrière un mur de pierre sèche" },
@@ -53,7 +57,9 @@ const slides = [
     </div>
     {upcomingNews.length > 0 ? (
       <div class="news-grid">
-        {upcomingNews.map((item) => <ActualiteCard actualite={item} showImage={false} showAssociation={false} />)}
+        {upcomingNews.map((item) => (
+          <ActualiteCard actualite={item} layout={cardLayout} showImage={showCardImages} showAssociation={false} />
+        ))}
       </div>
     ) : (
       <p class="news-empty">Aucun événement prévu pour le moment.</p>
@@ -160,8 +166,7 @@ const slides = [
 
   .news-grid {
     display: grid;
-    /* auto-fill keeps empty tracks, so one or two cards keep the same width as three */
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 1.25rem;
   }
 

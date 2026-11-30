@@ -168,6 +168,11 @@ const image = showImage ? getActualiteImage(actualite) : undefined;
     align-items: stretch;
   }
 
+  /* No poster: the text takes the full width instead of leaving the image column empty */
+  .news-item--row:not(:has(.news-item-preview)) {
+    grid-template-columns: 1fr;
+  }
+
   .news-item--row .news-item-body {
     display: flex;
     flex-direction: column;
