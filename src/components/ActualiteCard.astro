@@ -8,11 +8,9 @@ interface Props {
   layout?: 'grid' | 'row';
   showImage?: boolean;
   showAssociation?: boolean;
-  // Marks the soonest upcoming event with a « Prochain rendez-vous » label.
-  isNext?: boolean;
 }
 
-const { actualite, layout = 'grid', showImage = true, showAssociation = true, isNext = false } = Astro.props;
+const { actualite, layout = 'grid', showImage = true, showAssociation = true } = Astro.props;
 const status = getStatus(actualite);
 const when = getActualiteWhen(actualite);
 const image = showImage ? getActualiteImage(actualite) : undefined;
@@ -24,7 +22,6 @@ const image = showImage ? getActualiteImage(actualite) : undefined;
     <div class="news-item-meta">
       <time datetime={when.datetime}>{when.date}{when.time && <span class="news-item-hour"> · {when.time}</span>}</time>
       <StatusBadge actualite={actualite} />
-      {isNext && <span class="news-item-next">Prochain rendez-vous</span>}
     </div>
     {actualite.lieu && <p class="news-item-lieu">{actualite.lieu}</p>}
     <h3>{actualite.title}</h3>
@@ -78,54 +75,6 @@ const image = showImage ? getActualiteImage(actualite) : undefined;
     inset: 0 auto 0 0;
     width: 5px;
     background: var(--color-primary);
-  }
-
-  /* Past events: dimmed card, greyed-out poster and date; full color again on hover or focus. */
-  .news-item--past {
-    background: var(--color-bg);
-    box-shadow: none;
-  }
-
-  .news-item--past h3 {
-    color: var(--color-text-muted);
-  }
-
-  .news-item--past time {
-    color: var(--color-text-muted);
-  }
-
-  .news-item--past .news-item-preview img {
-    filter: grayscale(1);
-    opacity: 0.6;
-    transition: filter 0.2s ease, opacity 0.2s ease;
-  }
-
-  .news-item--past:hover,
-  .news-item--past:has(.news-item-link:focus-visible) {
-    background: var(--color-surface);
-  }
-
-  .news-item--past:hover h3,
-  .news-item--past:has(.news-item-link:focus-visible) h3 {
-    color: var(--color-text);
-  }
-
-  .news-item--past:hover .news-item-preview img,
-  .news-item--past:has(.news-item-link:focus-visible) .news-item-preview img {
-    filter: none;
-    opacity: 1;
-  }
-
-  .news-item-next {
-    display: inline-block;
-    padding: 0.15rem 0.6rem;
-    border-radius: 999px;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-    background: var(--color-accent-light);
-    color: var(--color-accent);
   }
 
   .news-item-link {
