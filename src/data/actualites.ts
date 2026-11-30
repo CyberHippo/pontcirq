@@ -134,11 +134,6 @@ export function getRecentPast(): Actualite[] {
   return past.slice(0, RECENT_PAST_COUNT);
 }
 
-// Next events first, then the most recent past ones.
-export function getHighlights(count: number): Actualite[] {
-  return [...upcoming, ...past].slice(0, count);
-}
-
 export function getArchivePage(page: number): Actualite[] {
   const start = (page - 1) * ARCHIVE_PAGE_SIZE;
   return archives.slice(start, start + ARCHIVE_PAGE_SIZE);

@@ -71,7 +71,7 @@ File order does not matter: lists are sorted by date, then by id. `npm run build
 
 - `getStatus()` returns `upcoming`, `ongoing` or `past`, computed at build time in `Europe/Paris`
 - /actualites shows every upcoming event (soonest first), the 5 most recent past events, then archives loaded 5 at a time
-- The home page shows the next 3 events, then the most recent past ones
+- The home page (« Actualités à venir ») shows only the next 3 upcoming or ongoing events, or « Aucun événement prévu pour le moment. » when there are none
 - Because status is computed at build time, the deploy workflow also rebuilds weekly (Monday just after midnight, Paris time)
 
 ## Associations

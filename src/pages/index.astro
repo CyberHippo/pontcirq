@@ -11,9 +11,10 @@ import pontcirq7 from '../assets/accueil/pontcirq-7.jpg';
 import Carousel from '../components/Carousel.astro';
 import ActualiteCard from '../components/ActualiteCard.astro';
 import AlerteBanner from '../components/AlerteBanner.astro';
-import { getHighlights } from '../data/actualites';
+import { getUpcoming } from '../data/actualites';
 
-const latestNews = getHighlights(3);
+const HOME_UPCOMING_COUNT = 3;
+const upcomingNews = getUpcoming().slice(0, HOME_UPCOMING_COUNT);
 
 const slides = [
   { src: pontcirq1, alt: "L'église Saint-Pierre-ès-Liens et son clocher, entourés d'une tour au toit pointu et de maisons en pierre, derrière un mur de pierre sèche" },
@@ -47,12 +48,16 @@ const slides = [
 
   <section class="news">
     <div class="news-header">
-      <h2>Dernières actualités</h2>
+      <h2>Actualités à venir</h2>
       <a href="/actualites" class="news-link news-link--top">Toutes les actualités &rarr;</a>
     </div>
-    <div class="news-grid">
-      {latestNews.map((item) => <ActualiteCard actualite={item} showImage={false} showAssociation={false} />)}
-    </div>
+    {upcomingNews.length > 0 ? (
+      <div class="news-grid">
+        {upcomingNews.map((item) => <ActualiteCard actualite={item} showImage={false} showAssociation={false} />)}
+      </div>
+    ) : (
+      <p class="news-empty">Aucun événement prévu pour le moment.</p>
+    )}
     <a href="/actualites" class="news-link news-link--bottom">Toutes les actualités &rarr;</a>
   </section>
 
@@ -155,8 +160,15 @@ const slides = [
 
   .news-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    /* auto-fill keeps empty tracks, so one or two cards keep the same width as three */
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
     gap: 1.25rem;
+  }
+
+  .news-empty {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-style: italic;
   }
 
   @media (max-width: 640px) {
