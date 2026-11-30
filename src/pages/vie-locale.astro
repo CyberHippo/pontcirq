@@ -8,7 +8,8 @@ const ecoles = [
   {
     name: 'Labastide-du-Vert',
     cycle: 'École maternelle',
-    levels: 'Petite, moyenne et grande sections',
+    levels: 'Toute petite, petite, moyenne et grande sections',
+    note: "Les tout-petits peuvent être accueillis dès 2 ans, sous conditions : renseignez-vous auprès de l'école.",
   },
   {
     name: 'Lherm',
@@ -168,6 +169,7 @@ const marches = [
           <h3>{ecole.name}</h3>
           <p class="ecole-cycle">{ecole.cycle}</p>
           <p>{ecole.levels}</p>
+          {ecole.note && <p class="ecole-note">{ecole.note}</p>}
         </li>
       ))}
     </ul>
@@ -312,6 +314,12 @@ const marches = [
   .ecoles .ecole-cycle {
     color: var(--color-primary);
     font-weight: 600;
+  }
+
+  .ecoles .ecole-note {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    font-style: italic;
   }
 
   .section-intro {
