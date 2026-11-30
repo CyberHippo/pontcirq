@@ -1,11 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ActualiteCard from '../components/ActualiteCard.astro';
-import { getUpcoming, getRecentPast, getArchiveTotalPages, getStatus } from '../data/actualites';
+import { getUpcoming, getRecentPast, getArchiveTotalPages } from '../data/actualites';
 
 const upcoming = getUpcoming();
-// The soonest event that has not started yet (ongoing ones come first in the list).
-const nextId = upcoming.find((item) => getStatus(item) === 'upcoming')?.id;
 const recentPast = getRecentPast();
 const hasArchives = getArchiveTotalPages() > 0;
 ---
@@ -21,7 +19,7 @@ const hasArchives = getArchiveTotalPages() > 0;
     <h2>Prochains événements</h2>
     {upcoming.length > 0 ? (
       <div class="news-list">
-        {upcoming.map((item) => <ActualiteCard actualite={item} layout="row" isNext={item.id === nextId} />)}
+        {upcoming.map((item) => <ActualiteCard actualite={item} layout="row" />)}
       </div>
     ) : (
       <p class="empty">Aucun événement prévu pour le moment.</p>
@@ -66,10 +64,6 @@ const hasArchives = getArchiveTotalPages() > 0;
   .past-section {
     border-top: 1px solid var(--color-border);
     padding-top: 1.5rem;
-  }
-
-  .past-section h2 {
-    color: var(--color-text-muted);
   }
 
   .news-list {
