@@ -3,7 +3,7 @@ import { getImage } from 'astro:assets';
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
-import { actualites, getById, getActualiteImage, getActualiteWhen } from '../../data/actualites';
+import { actualites, getById, getActualiteImage, getActualiteWhen, getStatus } from '../../data/actualites';
 
 export function getStaticPaths() {
   return actualites.map((item) => ({
@@ -14,6 +14,13 @@ export function getStaticPaths() {
 const id = Number(Astro.params.id);
 const actualite = getById(id)!;
 const when = getActualiteWhen(actualite);
+const isPast = getStatus(actualite) === 'past';
+// « le 6 décembre 2026 », « les 13 et 14 juin 2026 » or « du 3 au 5 juillet 2026 », after « a eu lieu ».
+const pastWhen = !actualite.endDate
+  ? `le ${when.date}`
+  : when.date.startsWith('Du ')
+    ? `du ${when.date.slice(3)}`
+    : `les ${when.date}`;
 const source = getActualiteImage(actualite);
 // getImage() rather than <Image> so the output dimensions are known without reading width/height on the
 // source (which would make Astro also publish the unoptimised original).
@@ -29,6 +36,12 @@ const { Content } = await render(actualite.entry);
   <a href="/actualites" class="back-link">&larr; Retour aux actualités</a>
 
   <article class="news-detail">
+    {isPast && (
+      <p class="news-detail-past">
+        Cet événement a eu lieu {pastWhen}.
+        <a href="/actualites">Voir les prochains événements &rarr;</a>
+      </p>
+    )}
     {image && (
       <img
         {...image.attributes}
@@ -72,6 +85,24 @@ const { Content } = await render(actualite.entry);
 
   .news-detail {
     margin-bottom: 3rem;
+  }
+
+  .news-detail-past {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    margin: 0 0 1.25rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+  }
+
+  .news-detail-past a {
+    font-weight: 600;
   }
 
   .news-detail-meta {
