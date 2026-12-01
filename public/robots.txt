@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pontcirq.vergnol.eu/sitemap-index.xml
+Sitemap: https://mairie-de-pontcirq.fr/sitemap-index.xml
