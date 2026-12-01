@@ -11,8 +11,8 @@ export const phone = {
 };
 
 export const email = {
-  label: 'mairie.de.pontcirq@wanadoo.fr',
-  href: 'mailto:mairie.de.pontcirq@wanadoo.fr',
+  label: 'contact@mairie-de-pontcirq.fr',
+  href: 'mailto:contact@mairie-de-pontcirq.fr',
 };
 
 export const CLOSED = 'Fermé';
