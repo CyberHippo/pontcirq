@@ -15,6 +15,12 @@ export const email = {
   href: 'mailto:mairie.de.pontcirq@wanadoo.fr',
 };
 
+// Contact for associations (listing on /vie-locale, events on /actualites).
+export const assosEmail = {
+  label: 'assos@mairie-de-pontcirq.fr',
+  href: 'mailto:assos@mairie-de-pontcirq.fr',
+};
+
 export const CLOSED = 'Fermé';
 
 export const hours = [

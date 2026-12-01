@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ActualiteCard from '../components/ActualiteCard.astro';
+import { assosEmail } from '../data/mairie';
 import { getUpcoming, getRecentPast, getArchiveTotalPages } from '../data/actualites';
 
 const upcoming = getUpcoming();
@@ -13,6 +14,10 @@ const hasArchives = getArchiveTotalPages() > 0;
   <p class="intro">
     Les événements à venir et les dernières annonces de la commune.
     <a class="rss-link" href="/rss.xml">Flux RSS</a>
+  </p>
+  <p class="intro">
+    Vous organisez un événement à Pontcirq ? Écrivez à <a href={assosEmail.href}>{assosEmail.label}</a>
+    pour le faire annoncer ici.
   </p>
 
   <section>
