@@ -1,6 +1,6 @@
 # Pontcirq
 
-Static website of the commune of Pontcirq (46150, Lot), built with Astro and deployed to GitHub Pages at https://pontcirq.vergnol.eu.
+Static website of the commune of Pontcirq (46150, Lot), built with Astro and deployed to GitHub Pages at https://mairie-de-pontcirq.fr.
 
 Site content is in French; code, comments, commit messages and PR descriptions are in English.
 
