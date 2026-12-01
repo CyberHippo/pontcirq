@@ -176,7 +176,20 @@ const slides = [
     font-style: italic;
   }
 
+  /* On phones, justify the home page text (hyphenated, French) instead of ragged lines. */
   @media (max-width: 640px) {
+    .lead {
+      text-align: justify;
+      text-align-last: center;
+      hyphens: auto;
+    }
+
+    .highlight p,
+    .news-grid :global(.excerpt) {
+      text-align: justify;
+      hyphens: auto;
+    }
+
     .news-header {
       justify-content: flex-start;
     }

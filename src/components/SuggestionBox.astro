@@ -85,4 +85,11 @@ const mailto = `${email.href}?subject=${encodeURIComponent(subject)}&body=${enco
       grid-template-columns: 1fr;
     }
   }
+
+  @media (max-width: 640px) {
+    .suggestion p {
+      text-align: justify;
+      hyphens: auto;
+    }
+  }
 </style>
